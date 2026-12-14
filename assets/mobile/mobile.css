@@ -1,0 +1,263 @@
+/* Lumys : adaptations pour téléphone et tablette.
+   Chargé après la feuille de style du jeu, il ne change rien sur ordinateur. */
+
+/* ---------- Écrans tactiles (toutes tailles) ---------- */
+html.touch {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+html.touch .card,
+html.touch .line,
+html.touch .order-slot,
+html.touch .reorder,
+html.touch .fan-slot {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Pas de « zoom double-tap » qui retarde les touchers. */
+html.touch button,
+html.touch .card,
+html.touch .tile {
+  touch-action: manipulation;
+}
+/* Texte d'aide adapté au toucher. */
+html.touch .drag-hint {
+  font-size: 0;
+}
+html.touch .drag-hint::after {
+  content: "Touche une carte pour l'ajouter à ton deck, touche-la encore pour la retirer.";
+  font-size: 13px;
+}
+html.touch .collection:has(.page-grid .tcard) .drag-hint::after {
+  content: "Touche un Dresseur pour le choisir et lire ses capacités.";
+}
+/* Image fantôme pendant un glisser au doigt. */
+.dnd-poly-drag-image {
+  opacity: 0.6 !important;
+}
+.dnd-poly-drag-image.dnd-poly-snapback {
+  transition: transform 0.25s ease-out !important;
+}
+
+/* ---------- Téléphone (écran étroit) ---------- */
+@media (max-width: 760px) {
+  #root {
+    padding: 8px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left));
+  }
+  body {
+    font-size: 15px;
+  }
+  /* Saisie à 16px : évite le zoom automatique de l'iPhone sur les champs. */
+  input,
+  select {
+    font-size: 16px;
+    min-height: 36px;
+  }
+  button {
+    min-height: 36px;
+  }
+  button.small,
+  .line .x {
+    min-width: 32px;
+    min-height: 26px;
+  }
+  .panel {
+    padding: 10px 12px;
+  }
+
+  /* Accueil */
+  .hero {
+    padding-top: 8px;
+  }
+  .fan {
+    transform: scale(0.82);
+    transform-origin: 50% 0;
+    margin-bottom: -36px;
+  }
+  .title {
+    font-size: clamp(34px, 11vw, 56px);
+    letter-spacing: 2px;
+  }
+  .tagline {
+    font-size: 15px;
+  }
+  .home-actions {
+    flex-wrap: wrap;
+  }
+  .big-btn {
+    padding: 12px 22px;
+  }
+  .play-panel {
+    padding: 12px 14px;
+  }
+  .mode-tiles,
+  .pickers {
+    grid-template-columns: 1fr;
+  }
+  .mode-tile {
+    padding: 10px 12px;
+  }
+  .deck-tiles {
+    max-height: none;
+  }
+  .code-big {
+    font-size: 32px;
+    letter-spacing: 5px;
+  }
+
+  /* Constructeur de deck : deck en haut, collection en dessous. */
+  .builder {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+  .recap {
+    overflow: visible;
+  }
+  .line {
+    height: 34px;
+    font-size: 14px;
+  }
+  .toolbar .search {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+  .filters select {
+    flex: 1 1 140px;
+  }
+  .type-toggle {
+    padding: 3px;
+  }
+  .seg {
+    margin-left: 0;
+  }
+  .pages-area {
+    flex-direction: column;
+    flex: none;
+  }
+  /* 3 rangées de cartes par page (la grille calcule le nombre de cartes
+     d'après sa propre taille). */
+  .page-grid {
+    flex: none;
+    height: 670px;
+    touch-action: pan-y;
+  }
+  .trainer-detail {
+    width: auto;
+    align-self: stretch;
+  }
+  .pager {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pager > button {
+    flex: 1;
+  }
+
+  /* Préparation : ordre des cartes */
+  .order-row {
+    gap: 10px;
+    justify-content: center;
+  }
+  .order-hand {
+    justify-content: center;
+  }
+  .order-slot .card.big,
+  .order-hand .card {
+    zoom: 0.62;
+  }
+  .order-slot {
+    gap: 4px;
+  }
+  .order-num {
+    font-size: 12px;
+  }
+
+  /* Agrandissement d'une carte */
+  .zoom .card.zoomed {
+    transform: scale(1.35);
+    margin: 70px 0;
+  }
+
+  /* Écrans « passe le téléphone » */
+  .pass {
+    margin-top: 8vh;
+  }
+}
+
+/* Très petits téléphones */
+@media (max-width: 370px) {
+  .page-grid {
+    gap: 8px;
+  }
+  .fan {
+    transform: scale(0.72);
+    margin-bottom: -60px;
+  }
+}
+
+/* ---------- Combat sur téléphone ---------- */
+/* Le plateau garde ses proportions : on lui donne toute la place. */
+html.touch body:has(.stage-wrap) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.touch .stage-wrap {
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  touch-action: manipulation;
+}
+/* Les infobulles débordent moins en bord d'écran. */
+html.touch .tip {
+  max-width: 46vw;
+}
+
+/* Invite « tourne ton téléphone » : seulement en portrait, pendant un combat. */
+#rotate-hint {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  html.touch:not(.portrait-ok) body:has(.stage-wrap) #rotate-hint {
+    z-index: 1000;
+    background: var(--bg);
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 24px;
+    display: flex;
+    position: fixed;
+    inset: 0;
+  }
+}
+#rotate-hint b {
+  color: var(--accent);
+  font-size: 24px;
+}
+#rotate-hint p {
+  color: var(--muted);
+  max-width: 280px;
+  margin: 0 0 8px;
+}
+#rotate-hint .rh-phone {
+  font-size: 64px;
+  animation: rh-turn 2.2s ease-in-out infinite;
+}
+#rotate-hint .rh-full {
+  background: var(--accent);
+  color: #1b1b1b;
+  border-color: var(--accent);
+  font-weight: 700;
+  padding: 10px 22px;
+}
+html.no-fullscreen #rotate-hint .rh-full {
+  display: none;
+}
+@keyframes rh-turn {
+  0%, 30% { transform: rotate(0); }
+  60%, 100% { transform: rotate(-90deg); }
+}
